@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import Script from "next/script";
 
 // Variable Inter (no fixed weights), so the theme's in-between weights
 // (440, 560, 640) render as set.
@@ -30,6 +31,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className={inter.className}>
         {children}
+        {process.env.NODE_ENV === "development" && <Script src="/vibegarden/bubble.js" strategy="afterInteractive" />}
       </body>
     </html>
   );

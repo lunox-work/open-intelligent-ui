@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 import { BASE_PATH } from "./src/lib/base-path";
 
 const nextConfig: NextConfig = {
+  serverExternalPackages: ["vibegarden"],
   basePath: BASE_PATH || undefined,
   allowedDevOrigins: ["127.0.0.1"],
   devIndicators: false,
@@ -11,4 +12,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default process.env.NODE_ENV === "development" ? async (phase: string, context: { defaultConfig: unknown }) => (await import("vibegarden/next/config")).withVibegarden(nextConfig)(phase, context) : nextConfig;
